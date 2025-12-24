@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psicología de las Emergencias - Resumen Visual</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --magenta-dark: #8B008B;
+            --emerald: #50C878;
+            --gold: #FFD700;
+        }
+        
+        * {
+            font-family: 'Comfortaa', cursive;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            perspective: 1000px;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--magenta-dark), var(--emerald), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* 3D Card Effect */
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 24px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transform-style: preserve-3d;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: 
+                0 35px 60px -15px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+        
+        .magenta-bg { background-color: var(--magenta-dark); }
+        .emerald-bg { background-color: var(--emerald); }
+        .gold-bg { background-color: var(--gold); }
+        
+        .magenta-text { color: var(--magenta-dark); }
+        .emerald-text { color: var(--emerald); }
+        .gold-text { color: var(--gold); }
+        
+        .magenta-border { border-color: var(--magenta-dark); }
+        .emerald-border { border-color: var(--emerald); }
+        .gold-border { border-color: var(--gold); }
+        
+        /* 3D Box Effect */
+        .box-3d {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            box-shadow: 
+                8px 8px 16px rgba(0, 0, 0, 0.15),
+                -4px -4px 12px rgba(255, 255, 255, 0.9),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+            border-radius: 16px;
+            transform: perspective(500px) rotateX(2deg);
+            transition: all 0.3s ease;
+        }
+        
+        .box-3d:hover {
+            transform: perspective(500px) rotateX(0deg) translateY(-5px);
+            box-shadow: 
+                12px 12px 24px rgba(0, 0, 0, 0.2),
+                -6px -6px 16px rgba(255, 255, 255, 1);
+        }
+        
+        /* Floating 3D Elements */
+        .float-3d {
+            animation: float3d 6s ease-in-out infinite;
+        }
+        
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-10px) rotateX(3deg); }
+        }
+        
+        /* Asymmetric Grid */
+        .asymmetric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 20px;
+        }
+        
+        .asymmetric-grid-reverse {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+        
+        .asymmetric-masonry {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: minmax(100px, auto);
+            gap: 16px;
+        }
+        
+        .span-2-rows {
+            grid-row: span 2;
+        }
+        
+        .span-2-cols {
+            grid-column: span 2;
+        }
+        
+        /* Timeline styles with 3D */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--magenta-dark), var(--emerald), var(--gold));
+            border-radius: 3px;
+            box-shadow: 2px 2px 8px rgba(139, 0, 139, 0.3);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            border: 4px solid var(--magenta-dark);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* 3D Icon Sphere */
+        .icon-sphere {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--magenta-dark) 0%, #a020a0 50%, var(--magenta-dark) 100%);
+            box-shadow: 
+                0 10px 30px rgba(139, 0, 139, 0.4),
+                inset 0 -5px 20px rgba(0, 0, 0, 0.2),
+                inset 0 5px 20px rgba(255, 255, 255, 0.3);
+            transform: perspective(200px) rotateX(10deg);
+        }
+        
+        /* 3D Ribbon */
+        .ribbon-3d {
+            position: relative;
+            background: linear-gradient(135deg, var(--emerald), #3da35d);
+            padding: 15px 30px;
+            margin: 0 -32px;
+            box-shadow: 0 5px 15px rgba(80, 200, 120, 0.4);
+        }
+        
+        .ribbon-3d::before,
+        .ribbon-3d::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            border: 10px solid transparent;
+            border-top-color: #2d7a45;
+        }
+        
+        .ribbon-3d::before {
+            left: 0;
+            border-left-color: #2d7a45;
+        }
+        
+        .ribbon-3d::after {
+            right: 0;
+            border-right-color: #2d7a45;
+        }
+        
+        /* 3D Pyramid */
+        .pyramid-3d {
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        
+        .pyramid-level {
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.1),
+                0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pyramid-level:hover {
+            transform: translateX(10px) scale(1.02);
+            z-index: 10;
+        }
+        
+        /* Stacked Cards Effect */
+        .stacked-card {
+            position: relative;
+        }
+        
+        .stacked-card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: -8px;
+            bottom: -8px;
+            background: rgba(139, 0, 139, 0.2);
+            border-radius: 16px;
+            z-index: -1;
+        }
+        
+        .stacked-card::after {
+            content: '';
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: -16px;
+            bottom: -16px;
+            background: rgba(80, 200, 120, 0.15);
+            border-radius: 16px;
+            z-index: -2;
+        }
+        
+        /* Tilted Cards */
+        .tilt-left {
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .tilt-left:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        .tilt-right {
+            transform: rotate(2deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .tilt-right:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+        
+        /* Hexagon Shape */
+        .hexagon {
+            width: 120px;
+            height: 104px;
+            background: linear-gradient(135deg, var(--magenta-dark), var(--emerald));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(139, 0, 139, 0.3);
+        }
+        
+        /* 3D Button */
+        .btn-3d {
+            background: linear-gradient(180deg, var(--magenta-dark), #6a006a);
+            border-bottom: 4px solid #4a004a;
+            border-radius: 12px;
+            transition: all 0.1s ease;
+        }
+        
+        .btn-3d:active {
+            border-bottom-width: 2px;
+            transform: translateY(2px);
+        }
+        
+        /* Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Neumorphism */
+        .neumorphic {
+            background: #f0f0f0;
+            box-shadow: 
+                8px 8px 16px #d1d1d1,
+                -8px -8px 16px #ffffff;
+            border-radius: 20px;
+        }
+        
+        .neumorphic-inset {
+            background: #f0f0f0;
+            box-shadow: 
+                inset 4px 4px 8px #d1d1d1,
+                inset -4px -4px 8px #ffffff;
+            border-radius: 15px;
+        }
+        
+        /* Folded Corner */
+        .folded-corner {
+            position: relative;
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+        }
+        
+        .folded-corner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, transparent 50%, var(--gold) 50%);
+            box-shadow: -2px 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* Diagonal Split */
+        .diagonal-split {
+            background: linear-gradient(135deg, rgba(139, 0, 139, 0.1) 50%, rgba(80, 200, 120, 0.1) 50%);
+        }
+        
+        /* Custom Table with 3D */
+        .custom-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .custom-table th {
+            background: linear-gradient(180deg, var(--magenta-dark), #6a006a);
+            color: white;
+            padding: 18px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .custom-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e5e5e5;
+            transition: all 0.2s ease;
+        }
+        
+        .custom-table tr:hover td {
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .custom-table tr:nth-child(even) {
+            background: rgba(80, 200, 120, 0.08);
+        }
+        
+        /* Stat Card 3D */
+        .stat-card-3d {
+            background: linear-gradient(145deg, #ffffff, #f8f8f8);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 
+                10px 10px 30px rgba(0, 0, 0, 0.1),
+                -5px -5px 20px rgba(255, 255, 255, 0.8);
+            border-left: 5px solid var(--gold);
+            transform: perspective(500px) rotateY(-2deg);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card-3d:hover {
+            transform: perspective(500px) rotateY(0deg) translateX(5px);
+        }
+        
+        /* Floating Badge */
+        .floating-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--gold), #FFA500);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            transform: rotate(5deg);
+        }
+        
+        /* Wavy Separator */
+        .wavy-separator {
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath fill='%238B008B' fill-opacity='0.3' d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover;
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                background: white !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+        }
+        
+        /* Flowchart 3D */
+        .flowchart-step-3d {
+            background: linear-gradient(145deg, var(--magenta-dark), #a020a0);
+            color: white;
+            padding: 18px 28px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            box-shadow: 
+                0 10px 25px rgba(139, 0, 139, 0.4),
+                inset 0 2px 0 rgba(255, 255, 255, 0.2);
+            transform: perspective(300px) rotateX(5deg);
+            transition: all 0.3s ease;
+        }
+        
+        .flowchart-step-3d:hover {
+            transform: perspective(300px) rotateX(0deg) translateY(-5px);
+        }
+        
+        /* Decorative 3D Sphere */
+        .decorative-sphere {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent);
+            box-shadow: 
+                inset 0 0 50px rgba(0, 0, 0, 0.2),
+                0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .asymmetric-grid,
+            .asymmetric-grid-reverse {
+                grid-template-columns: 1fr;
+            }
+            .asymmetric-masonry {
+                grid-template-columns: 1fr;
+            }
+            .span-2-cols {
+                grid-column: span 1;
+            }
+        }
+        
+        /* Curved edges box */
+        .curved-box {
+            border-radius: 30px 10px 30px 10px;
+        }
+        
+        /* Zigzag pattern */
+        .zigzag-top {
+            position: relative;
+        }
+        
+        .zigzag-top::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(135deg, transparent 25%, var(--emerald) 25%, var(--emerald) 50%, transparent 50%, transparent 75%, var(--emerald) 75%);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <!-- Download Button -->
+    <div class="no-print fixed top-4 right-4 z-50">
+        <button onclick="downloadPDF()" class="btn-3d text-white px-8 py-4 font-bold shadow-lg hover:opacity-90 transition flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar PDF
+        </button>
+    </div>
+
+    <div id="content" class="max-w-6xl mx-auto space-y-10">
+        <!-- Header with 3D Effect -->
+        <header class="card card-3d p-10 text-center relative overflow-hidden">
+            <div class="decorative-sphere magenta-bg w-48 h-48 -top-16 -left-16 opacity-30"></div>
+            <div class="decorative-sphere emerald-bg w-36 h-36 -bottom-12 -right-12 opacity-30"></div>
+            <div class="decorative-sphere gold-bg w-24 h-24 top-10 right-20 opacity-20"></div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold gradient-text mb-4 relative z-10" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">LA PSICOLOGÍA DE LAS EMERGENCIAS</h1>
+            <h2 class="text-xl md:text-2xl magenta-text font-semibold mb-6">Una Nueva Profesión</h2>
+            <div class="flex flex-wrap justify-center gap-4 text-sm">
+                <span class="box-3d px-5 py-3">📚 María José Ochoa Cepero</span>
+                <span class="box-3d px-5 py-3">🏛️ UNED Calatayud</span>
+                <span class="box-3d px-5 py-3">📅 2015</span>
+            </div>
+        </header>
+
+        <!-- Introduction - Asymmetric Layout -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere text-white">📖</span>
+                Introducción
+            </h2>
+            <div class="asymmetric-grid">
+                <div class="stat-card-3d tilt-left">
+                    <h3 class="font-bold emerald-text mb-3 text-lg">Impacto de los Sucesos Vitales</h3>
+                    <ul class="text-sm space-y-3 text-gray-700">
+                        <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full magenta-bg text-white flex items-center justify-center text-xs">✓</span> Atentan contra la integridad física</li>
+                        <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full emerald-bg text-white flex items-center justify-center text-xs">✓</span> Causan daños materiales</li>
+                        <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full gold-bg text-gray-800 flex items-center justify-center text-xs">✓</span> Generan pérdidas económicas</li>
+                        <li class="flex items-center gap-2"><span class="w-6 h-6 rounded-full magenta-bg text-white flex items-center justify-center text-xs">✓</span> Producen profundo impacto emocional</li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <div class="stat-card-3d tilt-right relative">
+                        <div class="floating-badge">IMPORTANTE</div>
+                        <h3 class="font-bold emerald-text mb-3 text-lg">Grupos Afectados</h3>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="neumorphic-inset p-4">
+                                <span class="text-2xl">👥</span>
+                                <p class="text-xs mt-2">Afectados directos</p>
+                            </div>
+                            <div class="neumorphic-inset p-4">
+                                <span class="text-2xl">🚑</span>
+                                <p class="text-xs mt-2">Equipos de intervención</p>
+                            </div>
+                            <div class="neumorphic-inset p-4">
+                                <span class="text-2xl">🏘️</span>
+                                <p class="text-xs mt-2">Comunidad</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="diagonal-split p-5 rounded-2xl border-2 gold-border">
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            <strong class="magenta-text">Importancia clave:</strong> La pronta intervención psicológica es fundamental para la recuperación de los afectados, previniendo consecuencias a corto y largo plazo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline - History with 3D -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere gold-bg text-gray-800">⏳</span>
+                Línea del Tiempo: Historia de la Psicología de Emergencias
+            </h2>
+            
+            <div class="asymmetric-grid-reverse">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="box-3d p-4">
+                            <div class="flex flex-wrap items-start gap-3">
+                                <span class="magenta-bg text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">1905</span>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Eduard Stierlin</h4>
+                                    <p class="text-sm text-gray-600">Investigación sobre reacciones psicológicas de 21 supervivientes de accidente minero</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="box-3d p-4">
+                            <div class="flex flex-wrap items-start gap-3">
+                                <span class="emerald-bg text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">1908</span>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Terremoto de Messina</h4>
+                                    <p class="text-sm text-gray-600">Stierlin estudia a 135 personas dos meses después del desastre</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="box-3d p-4">
+                            <div class="flex flex-wrap items-start gap-3">
+                                <span class="magenta-bg text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">1944</span>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Eric Lindermann</h4>
+                                    <p class="text-sm text-gray-600">Incendio Club Coconut Grove (Boston) - Base del proceso de duelo</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="box-3d p-4">
+                            <div class="flex flex-wrap items-start gap-3">
+                                <span class="emerald-bg text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">1957</span>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Friedman y Linn</h4>
+                                    <p class="text-sm text-gray-600">Barco "Andrea Doria" - Importancia de las fases de respuesta</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="box-3d p-4">
+                            <div class="flex flex-wrap items-start gap-3">
+                                <span class="gold-bg text-gray-800 px-4 py-2 rounded-full text-sm font-bold shadow-lg">1970</span>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Manual de Primeros Auxilios Psicológicos</h4>
+                                    <p class="text-sm text-gray-600">Publicación de la Asociación de Psiquiatría Americana</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Spain Timeline - Stacked Cards -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold emerald-text mb-4">🇪🇸 En España</h3>
+                    <div class="stacked-card box-3d p-5 tilt-right">
+                        <span class="text-3xl">📞</span>
+                        <h4 class="font-bold mt-2 text-lg">1971</h4>
+                        <p class="text-sm text-gray-600">Teléfono de la Esperanza - Primeras iniciativas de atención en crisis</p>
+                    </div>
+                    <div class="stacked-card box-3d p-5 tilt-left">
+                        <span class="text-3xl">🏛️</span>
+                        <h4 class="font-bold mt-2 text-lg">Años 90</h4>
+                        <p class="text-sm text-gray-600">Protección Civil incorpora psicólogos en planes de emergencia</p>
+                    </div>
+                    <div class="stacked-card box-3d p-5 tilt-right relative">
+                        <div class="floating-badge" style="background: linear-gradient(135deg, #ff4444, #cc0000);">HITO</div>
+                        <span class="text-3xl">⚠️</span>
+                        <h4 class="font-bold mt-2 text-lg">1996</h4>
+                        <p class="text-sm text-gray-600">Camping de Biescas - Punto de inflexión histórico</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mind Map - What is Emergency Psychology -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere emerald-bg text-white">🧠</span>
+                ¿Qué es la Psicología de Emergencias?
+            </h2>
+            
+            <!-- Definition Box with Ribbon -->
+            <div class="relative mb-8">
+                <div class="ribbon-3d text-white text-center font-bold text-lg">DEFINICIÓN CLAVE</div>
+                <div class="neumorphic p-8 mt-4">
+                    <p class="text-gray-800 leading-relaxed text-center">
+                        La psicología de emergencias ofrece <strong class="magenta-text">asistencia psicológica en los primeros momentos del suceso</strong> ("respuesta inmediata") con el objetivo de atender el dolor inmediato y reducir las posibles consecuencias a medio y largo plazo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Prevention Types - 3D Cards Asymmetric -->
+            <h3 class="font-bold text-lg mb-4 text-center">Tipos de Prevención en Salud Pública</h3>
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-center mb-8">
+                <div class="box-3d p-5 text-center w-full md:w-48 tilt-left magenta-border border-3" style="border-width: 3px;">
+                    <h4 class="font-bold magenta-text">Prevención Primaria</h4>
+                    <p class="text-xs mt-2">Reducir la incidencia de trastornos</p>
+                </div>
+                <div class="text-3xl gold-text hidden md:block">→</div>
+                <div class="box-3d p-6 text-center w-full md:w-56 relative" style="background: linear-gradient(145deg, #e8ffe8, #d0ffd0); transform: scale(1.1);">
+                    <div class="floating-badge">← AQUÍ</div>
+                    <h4 class="font-bold emerald-text text-lg">Prevención Secundaria</h4>
+                    <p class="text-sm mt-2">Reducir efectos dañinos de sucesos ocurridos</p>
+                    <span class="inline-block mt-3 gold-bg text-xs px-3 py-1 rounded-full font-bold shadow-lg">PSICOLOGÍA DE EMERGENCIAS</span>
+                </div>
+                <div class="text-3xl gold-text hidden md:block">→</div>
+                <div class="box-3d p-5 text-center w-full md:w-48 tilt-right gold-border border-3" style="border-width: 3px;">
+                    <h4 class="font-bold text-yellow-700">Prevención Terciaria</h4>
+                    <p class="text-xs mt-2">Reparar el daño ya causado</p>
+                </div>
+            </div>
+
+            <!-- Crisis Definition - Folded Corner -->
+            <div class="folded-corner p-6 rounded-xl shadow-lg">
+                <h3 class="font-bold magenta-text mb-3 flex items-center gap-2">
+                    <span class="text-2xl">💡</span> ¿Qué es un Estado de Crisis?
+                </h3>
+                <p class="text-sm text-gray-700 leading-relaxed">
+                    Estado temporal de <strong>trastorno y desorganización</strong> generado por un evento vital externo que sobrepasa la capacidad de respuesta de la persona. Los mecanismos de afrontamiento resultan insuficientes, produciéndose un <strong>desequilibrio e inadaptación psicológica</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Comparison Table - 3D Enhanced -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere magenta-bg text-white">⚖️</span>
+                Psicología de Emergencias vs. Psicología Clínica
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="custom-table w-full text-sm">
+                    <thead>
+                        <tr>
+                            <th class="text-left rounded-tl-xl">Característica</th>
+                            <th class="text-left">Psicología de Emergencias</th>
+                            <th class="text-left rounded-tr-xl">Psicología Clínica</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-semibold">📍 Lugar</td>
+                            <td><span class="bg-purple-100 px-2 py-1 rounded">En el lugar del incidente</span></td>
+                            <td>En consulta</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">⏱️ Duración</td>
+                            <td><span class="bg-green-100 px-2 py-1 rounded">Limitada (1-2 días)</span></td>
+                            <td>Sesiones programadas</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">😰 Intensidad emocional</td>
+                            <td><span class="bg-red-100 px-2 py-1 rounded font-bold">Muy alta</span></td>
+                            <td>Variable</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold">👥 Modalidad</td>
+                            <td><span class="bg-yellow-100 px-2 py-1 rounded">Trabajo en equipo</span></td>
+                            <td>Individual/grupal</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold rounded-bl-xl">📋 Planificación</td>
+                            <td>Protocolos + improvisación experimentada</td>
+                            <td class="rounded-br-xl">Plan de sesiones estructurado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Concepts Clarification - 3D Pyramid -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere gold-bg text-gray-800">📚</span>
+                Aclarando Conceptos
+            </h2>
+            
+            <!-- 3D Pyramid Schema -->
+            <div class="flex flex-col items-center space-y-0 mb-8 pyramid-3d">
+                <div class="w-full max-w-lg">
+                    <div class="pyramid-level magenta-bg text-white p-5 rounded-t-2xl text-center" style="clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%);">
+                        <h4 class="font-bold text-lg">🌋 CATÁSTROFE</h4>
+                        <p class="text-xs mt-1">Supera medios disponibles. Ayuda exterior necesaria</p>
+                        <p class="text-xs italic mt-1 opacity-80">Ej: Tsunami Indonesia 2004</p>
+                    </div>
+                    <div class="pyramid-level emerald-bg text-white p-5 text-center -mt-1">
+                        <h4 class="font-bold text-lg">⚡ DESASTRE</h4>
+                        <p class="text-xs mt-1">Toda la población afectada. Instituciones indemnes</p>
+                        <p class="text-xs italic mt-1 opacity-80">Ej: 11-M, Terremoto de Lorca</p>
+                    </div>
+                    <div class="pyramid-level gold-bg text-gray-800 p-5 text-center -mt-1">
+                        <h4 class="font-bold text-lg">🚨 EMERGENCIA</h4>
+                        <p class="text-xs mt-1">Ruptura de normalidad. Capacidad de respuesta suficiente</p>
+                        <p class="text-xs italic mt-1">Ej: Accidente bomberos Alcorisa 2011</p>
+                    </div>
+                    <div class="pyramid-level bg-gray-200 text-gray-800 p-5 rounded-b-2xl text-center -mt-1" style="clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);">
+                        <h4 class="font-bold text-lg">🚗 ACCIDENTE</h4>
+                        <p class="text-xs mt-1">Menor número de personas. Recursos suficientes</p>
+                        <p class="text-xs italic mt-1">Ej: Accidente de tráfico</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Characteristics - Asymmetric Masonry -->
+            <h3 class="font-bold emerald-text mb-4">Características Comunes</h3>
+            <div class="asymmetric-masonry">
+                <div class="box-3d p-4 flex items-center gap-3 span-2-rows">
+                    <span class="text-3xl">🎲</span>
+                    <div>
+                        <span class="font-bold text-sm block">Imprevisibles</span>
+                        <span class="text-xs text-gray-600">y accidentales</span>
+                    </div>
+                </div>
+                <div class="box-3d p-4 flex items-center gap-2 tilt-right">
+                    <span class="text-2xl">😱</span>
+                    <span class="text-sm">Causan sorpresa e indefensión</span>
+                </div>
+                <div class="box-3d p-4 flex items-center gap-2 tilt-left">
+                    <span class="text-2xl">💔</span>
+                    <span class="text-sm">Implican pérdida o amenaza</span>
+                </div>
+                <div class="box-3d p-4 flex items-center gap-2">
+                    <span class="text-2xl">⚡</span>
+                    <span class="text-sm">Precisan intervención urgente</span>
+                </div>
+                <div class="box-3d p-4 flex items-center gap-2 span-2-cols">
+                    <span class="text-2xl">🧠</span>
+                    <span class="text-sm">Reacciones psicológicas similares - Potencialmente traumáticos</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intervention Scenarios - Hexagon Layout -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere emerald-bg text-white">🎯</span>
+                Escenarios de Intervención
+            </h2>
+            <div class="flex flex-wrap justify-center gap-6">
+                <div class="box-3d p-5 text-center w-36 tilt-left float-3d">
+                    <span class="text-4xl">🚗</span>
+                    <p class="text-sm mt-3 font-medium">Accidentes de tráfico</p>
+                </div>
+                <div class="box-3d p-5 text-center w-36 tilt-right float-3d" style="animation-delay: 0.5s;">
+                    <span class="text-4xl">✈️</span>
+                    <p class="text-sm mt-3 font-medium">Accidentes aéreos</p>
+                </div>
+                <div class="box-3d p-5 text-center w-36 tilt-left float-3d" style="animation-delay: 1s;">
+                    <span class="text-4xl">🚂</span>
+                    <p class="text-sm mt-3 font-medium">Accidentes ferroviarios</p>
+                </div>
+                <div class="box-3d p-5 text-center w-36 tilt-right float-3d" style="animation-delay: 1.5s;">
+                    <span class="text-4xl">🏭</span>
+                    <p class="text-sm mt-3 font-medium">Accidentes laborales</p>
+                </div>
+                <div class="box-3d p-5 text-center w-36 tilt-left float-3d" style="animation-delay: 2s;">
+                    <span class="text-4xl">🌊</span>
+                    <p class="text-sm mt-3 font-medium">Desastres naturales</p>
+                </div>
+                <div class="box-3d p-5 text-center w-36 tilt-right float-3d" style="animation-delay: 2.5s;">
+                    <span class="text-4xl">💔</span>
+                    <p class="text-sm mt-3 font-medium">Intentos de suicidio</p>
+                </div>
+                <div class="box-3d p-5 text-center w-36 tilt-left float-3d" style="animation-delay: 3s;">
+                    <span class="text-4xl">🚨</span>
+                    <p class="text-sm mt-3 font-medium">Actos terroristas</p>
+                </div>
+                <div class="box-3d p-5 text-center w-36 tilt-right float-3d" style="animation-delay: 3.5s;">
+                    <span class="text-4xl">🔍</span>
+                    <p class="text-sm mt-3 font-medium">Desaparecidos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Types of Affected People - 3D Concentric -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere magenta-bg text-white">👥</span>
+                Tipos de Afectados
+            </h2>
+            
+            <div class="asymmetric-grid">
+                <!-- Concentric circles visualization with 3D -->
+                <div class="flex justify-center">
+                    <div class="relative">
+                        <div class="w-72 h-72 rounded-full flex items-center justify-center" style="background: radial-gradient(circle, transparent 0%, rgba(139,0,139,0.1) 100%); box-shadow: inset 0 0 60px rgba(139,0,139,0.2);">
+                            <div class="w-48 h-48 rounded-full flex items-center justify-center" style="background: radial-gradient(circle, transparent 0%, rgba(80,200,120,0.15) 100%); box-shadow: inset 0 0 40px rgba(80,200,120,0.2);">
+                                <div class="w-28 h-28 rounded-full text-white flex items-center justify-center text-center p-4" style="background: linear-gradient(145deg, #9b0a9b, #7a007a); box-shadow: 0 10px 30px rgba(139,0,139,0.5), inset 0 2px 10px rgba(255,255,255,0.2);">
+                                    <div>
+                                        <span class="text-3xl">👤</span>
+                                        <p class="text-xs font-bold mt-1">PRIMARIOS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute top-2 right-2 box-3d px-3 py-2 text-xs">Terciarios 🚑</div>
+                        <div class="absolute top-1/2 -right-8 transform -translate-y-1/2 box-3d px-3 py-2 text-xs">Secundarios 👨‍👩‍👧</div>
+                    </div>
+                </div>
+
+                <!-- Taylor & Frazer Classification - Stacked -->
+                <div>
+                    <h3 class="font-bold emerald-text mb-4">Clasificación de Taylor y Frazer (1981)</h3>
+                    <div class="space-y-3">
+                        <div class="stat-card-3d" style="border-left-color: var(--magenta-dark);">
+                            <span class="font-bold magenta-text">1° Nivel</span> - Expuestos al máximo nivel
+                        </div>
+                        <div class="stat-card-3d" style="border-left-color: var(--emerald); transform: perspective(500px) rotateY(-1deg);">
+                            <span class="font-bold emerald-text">2° Nivel</span> - Parientes y amistades
+                        </div>
+                        <div class="stat-card-3d" style="border-left-color: var(--gold);">
+                            <span class="font-bold text-yellow-700">3° Nivel</span> - Personal de rescate
+                        </div>
+                        <div class="stat-card-3d" style="border-left-color: var(--magenta-dark); transform: perspective(500px) rotateY(1deg);">
+                            <span class="font-bold magenta-text">4° Nivel</span> - Comunidad implicada
+                        </div>
+                        <div class="stat-card-3d" style="border-left-color: var(--emerald);">
+                            <span class="font-bold emerald-text">5° Nivel</span> - Sin presencia directa pero afectados
+                        </div>
+                        <div class="stat-card-3d" style="border-left-color: var(--gold); transform: perspective(500px) rotateY(-1deg);">
+                            <span class="font-bold text-yellow-700">6° Nivel</span> - Afectados de forma vicaria
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phases of Emergency - 3D Flowchart -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere gold-bg text-gray-800">📈</span>
+                Fases de la Emergencia
+            </h2>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex-1 text-center">
+                    <div class="flowchart-step-3d">
+                        <span class="text-2xl">🔮</span>
+                        <h4 class="font-bold mt-1">Pre-impacto</h4>
+                        <p class="text-xs mt-1 opacity-80">Prevención primaria</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="w-16 h-2 gold-bg rounded-full shadow-lg" style="box-shadow: 0 4px 15px rgba(255,215,0,0.5);"></div>
+                </div>
+                <div class="flex-1 text-center">
+                    <div class="flowchart-step-3d emerald-bg">
+                        <span class="text-2xl">👁️</span>
+                        <h4 class="font-bold mt-1">Alerta</h4>
+                        <p class="text-xs mt-1 opacity-80">Estado de preparación</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="w-16 h-2 gold-bg rounded-full shadow-lg"></div>
+                </div>
+                <div class="flex-1 text-center">
+                    <div class="flowchart-step-3d gold-bg text-gray-800">
+                        <span class="text-2xl">🚨</span>
+                        <h4 class="font-bold mt-1">Alarma</h4>
+                        <p class="text-xs mt-1">Riesgo inminente</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="w-16 h-2 gold-bg rounded-full shadow-lg"></div>
+                </div>
+                <div class="flex-1 text-center">
+                    <div class="flowchart-step-3d" style="background: linear-gradient(145deg, #dc2626, #b91c1c);">
+                        <span class="text-2xl">💥</span>
+                        <h4 class="font-bold mt-1">Crisis</h4>
+                        <p class="text-xs mt-1 opacity-80">Intervención psicológica</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reactions During Crisis - Asymmetric Grid -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere emerald-bg text-white">💭</span>
+                Reacciones Durante el Período de Crisis
+            </h2>
+            
+            <div class="asymmetric-masonry gap-6">
+                <!-- Physiological - Spans 2 rows -->
+                <div class="box-3d p-6 span-2-rows tilt-left" style="background: linear-gradient(145deg, #fdf4ff, #f3e8ff);">
+                    <h3 class="font-bold magenta-text mb-4 flex items-center gap-2">
+                        <span class="text-3xl">💓</span> Nivel Fisiológico
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="neumorphic-inset p-2 text-center">↑ Frecuencia cardíaca</div>
+                        <div class="neumorphic-inset p-2 text-center">Palpitaciones</div>
+                        <div class="neumorphic-inset p-2 text-center">Sudoración</div>
+                        <div class="neumorphic-inset p-2 text-center">Náuseas</div>
+                        <div class="neumorphic-inset p-2 text-center">Temblores</div>
+                        <div class="neumorphic-inset p-2 text-center">Hiperventilación</div>
+                    </div>
+                </div>
+                
+                <!-- Cognitive -->
+                <div class="box-3d p-6 tilt-right" style="background: linear-gradient(145deg, #ecfdf5, #d1fae5);">
+                    <h3 class="font-bold emerald-text mb-3 flex items-center gap-2">
+                        <span class="text-2xl">🧠</span> Nivel Cognitivo
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <span class="bg-white p-2 rounded shadow">Pensamientos irracionales</span>
+                        <span class="bg-white p-2 rounded shadow">Desorganización</span>
+                        <span class="bg-white p-2 rounded shadow">Dificultad decisiones</span>
+                        <span class="bg-white p-2 rounded shadow">Falta concentración</span>
+                    </div>
+                </div>
+                
+                <!-- Emotional -->
+                <div class="box-3d p-6" style="background: linear-gradient(145deg, #fefce8, #fef9c3);">
+                    <h3 class="font-bold text-yellow-700 mb-3 flex items-center gap-2">
+                        <span class="text-2xl">😢</span> Nivel Emocional
+                    </h3>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="gold-bg px-3 py-1 rounded-full shadow">Shock</span>
+                        <span class="gold-bg px-3 py-1 rounded-full shadow">Ira</span>
+                        <span class="gold-bg px-3 py-1 rounded-full shadow">Negación</span>
+                        <span class="gold-bg px-3 py-1 rounded-full shadow">Culpa</span>
+                        <span class="gold-bg px-3 py-1 rounded-full shadow">Miedo</span>
+                    </div>
+                </div>
+                
+                <!-- Behavioral - Spans 2 cols -->
+                <div class="box-3d p-6 span-2-cols" style="background: linear-gradient(145deg, #f3f4f6, #e5e7eb);">
+                    <h3 class="font-bold text-gray-700 mb-4 flex items-center gap-2">
+                        <span class="text-2xl">🏃</span> Nivel Conductual
+                    </h3>
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="text-center p-4 rounded-xl" style="background: linear-gradient(145deg, #fecaca, #fca5a5); box-shadow: 5px 5px 15px rgba(239,68,68,0.3);">
+                            <span class="text-2xl">⚡</span>
+                            <p class="text-xs font-bold mt-2">DILATADO</p>
+                            <p class="text-xs">Hiperactivo, agitado</p>
+                        </div>
+                        <div class="flex-1 h-4 rounded-full" style="background: linear-gradient(to right, #fca5a5, #fde047, #93c5fd); box-shadow: 0 4px 15px rgba(0,0,0,0.1);"></div>
+                        <div class="text-center p-4 rounded-xl" style="background: linear-gradient(145deg, #bfdbfe, #93c5fd); box-shadow: 5px 5px 15px rgba(59,130,246,0.3);">
+                            <span class="text-2xl">🧊</span>
+                            <p class="text-xs font-bold mt-2">CONSTRICTIVO</p>
+                            <p class="text-xs">Bloqueado, pasivo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Note -->
+            <div class="mt-8 p-5 rounded-2xl relative overflow-hidden" style="background: linear-gradient(135deg, rgba(139,0,139,0.1), rgba(80,200,120,0.1)); box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);">
+                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full gold-bg opacity-20"></div>
+                <p class="text-center font-bold magenta-text text-lg relative z-10">
+                    💡 "Toda respuesta es normal en una situación anormal"
+                </p>
+            </div>
+        </section>
+
+        <!-- Myth: Collective Panic -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere magenta-bg text-white">🎭</span>
+                Desmontando Mitos: El Pánico Colectivo
+            </h2>
+            
+            <div class="asymmetric-grid-reverse gap-8">
+                <div class="space-y-6">
+                    <div class="box-3d p-6 tilt-left" style="background: linear-gradient(145deg, #fef2f2, #fee2e2); border-left: 5px solid #ef4444;">
+                        <h3 class="font-bold text-red-700 mb-3 text-lg">❌ MITO</h3>
+                        <p class="text-gray-700">El pánico es una respuesta típica en situaciones de crisis</p>
+                    </div>
+                    <div class="box-3d p-6 tilt-right" style="background: linear-gradient(145deg, #ecfdf5, #d1fae5); border-left: 5px solid var(--emerald);">
+                        <h3 class="font-bold emerald-text mb-3 text-lg">✓ REALIDAD</h3>
+                        <p class="text-gray-700">Las conductas más frecuentes son <strong>cooperativas y coordinadas</strong>. Las personas desarrollan conductas prosociales y siguen indicaciones.</p>
+                    </div>
+                </div>
+                
+                <div class="neumorphic p-6">
+                    <h4 class="font-bold text-gray-700 mb-3">📊 El pánico colectivo se caracteriza por:</h4>
+                    <ul class="text-sm text-gray-600 space-y-3">
+                        <li class="flex items-start gap-2"><span class="w-2 h-2 rounded-full magenta-bg mt-2"></span> Alto nivel de tensión y angustia incontrolable</li>
+                        <li class="flex items-start gap-2"><span class="w-2 h-2 rounded-full emerald-bg mt-2"></span> Ruptura de relaciones cooperativas</li>
+                        <li class="flex items-start gap-2"><span class="w-2 h-2 rounded-full gold-bg mt-2"></span> Contagio emocional con escalada de intensidad</li>
+                        <li class="flex items-start gap-2"><span class="w-2 h-2 rounded-full magenta-bg mt-2"></span> Despersonalización y refugio en el grupo</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Intervention Process - 3D Steps -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere emerald-bg text-white">🔄</span>
+                Proceso de Intervención Psicológica
+            </h2>
+
+            <!-- Intervention Objectives - 3D Ribbon -->
+            <div class="relative mb-10">
+                <div class="ribbon-3d text-white text-center font-bold">🎯 OBJETIVOS PRINCIPALES</div>
+                <div class="neumorphic p-6 mt-4">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center box-3d p-4 tilt-left">
+                            <span class="text-4xl">⚖️</span>
+                            <p class="text-sm mt-3 font-medium">Restablecer estabilidad emocional</p>
+                        </div>
+                        <div class="text-center box-3d p-4" style="transform: translateY(-10px);">
+                            <span class="text-4xl">💚</span>
+                            <p class="text-sm mt-3 font-medium">Aliviar el sufrimiento</p>
+                        </div>
+                        <div class="text-center box-3d p-4 tilt-right">
+                            <span class="text-4xl">🛡️</span>
+                            <p class="text-sm mt-3 font-medium">Prevenir trastornos psicológicos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intervention Steps - 3D Cascade -->
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="space-y-4">
+                    <div class="stat-card-3d relative" style="border-left-color: var(--magenta-dark);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full magenta-bg text-white flex items-center justify-center font-bold shadow-lg">1</span>
+                        <h4 class="font-bold ml-4">Activación del grupo</h4>
+                        <p class="text-xs text-gray-600 ml-4">Por Protección Civil según convenio</p>
+                    </div>
+                    <div class="stat-card-3d relative" style="border-left-color: var(--emerald);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full emerald-bg text-white flex items-center justify-center font-bold shadow-lg">2</span>
+                        <h4 class="font-bold ml-4">Llegada a la zona</h4>
+                        <p class="text-xs text-gray-600 ml-4">Coordinación con Jefe de mando</p>
+                    </div>
+                    <div class="stat-card-3d relative" style="border-left-color: var(--gold);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full gold-bg text-gray-800 flex items-center justify-center font-bold shadow-lg">3</span>
+                        <h4 class="font-bold ml-4">Localización de afectados</h4>
+                        <p class="text-xs text-gray-600 ml-4">Cribaje y priorización</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="stat-card-3d relative" style="border-left-color: var(--magenta-dark);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full magenta-bg text-white flex items-center justify-center font-bold shadow-lg">4</span>
+                        <h4 class="font-bold ml-4">Organización del espacio</h4>
+                        <p class="text-xs text-gray-600 ml-4">Espacio seguro alejado de zona cero</p>
+                    </div>
+                    <div class="stat-card-3d relative" style="border-left-color: var(--emerald);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full emerald-bg text-white flex items-center justify-center font-bold shadow-lg">5</span>
+                        <h4 class="font-bold ml-4">Primeros Auxilios Psicológicos</h4>
+                        <p class="text-xs text-gray-600 ml-4">Primera ayuda psicológica</p>
+                    </div>
+                    <div class="stat-card-3d relative" style="border-left-color: var(--gold);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full gold-bg text-gray-800 flex items-center justify-center font-bold shadow-lg">6</span>
+                        <h4 class="font-bold ml-4">Comunicación malas noticias</h4>
+                        <p class="text-xs text-gray-600 ml-4">Con empatía, sin añadir trauma</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="stat-card-3d relative" style="border-left-color: var(--magenta-dark);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full magenta-bg text-white flex items-center justify-center font-bold shadow-lg">7</span>
+                        <h4 class="font-bold ml-4">Acompañamiento identificación</h4>
+                        <p class="text-xs text-gray-600 ml-4">Objetos y/o cadáveres</p>
+                    </div>
+                    <div class="stat-card-3d relative" style="border-left-color: var(--emerald);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full emerald-bg text-white flex items-center justify-center font-bold shadow-lg">8</span>
+                        <h4 class="font-bold ml-4">Acompañamiento funerario</h4>
+                        <p class="text-xs text-gray-600 ml-4">Presencia discreta</p>
+                    </div>
+                    <div class="stat-card-3d relative" style="border-left-color: var(--gold);">
+                        <span class="absolute -left-4 -top-4 w-10 h-10 rounded-full gold-bg text-gray-800 flex items-center justify-center font-bold shadow-lg">9</span>
+                        <h4 class="font-bold ml-4">Derivación</h4>
+                        <p class="text-xs text-gray-600 ml-4">Facilitación de otros recursos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Psychological First Aid - 3D Cards -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere gold-bg text-gray-800">🩹</span>
+                Primeros Auxilios Psicológicos (PAP)
+            </h2>
+
+            <!-- Characteristics - 3D Floating -->
+            <div class="flex flex-wrap justify-center gap-6 mb-10">
+                <div class="box-3d p-5 text-center w-40 float-3d" style="background: linear-gradient(145deg, var(--magenta-dark), #6a006a);">
+                    <span class="text-3xl">⚡</span>
+                    <h4 class="font-bold text-white mt-2">Inmediata</h4>
+                    <p class="text-xs text-white opacity-80 mt-1">Cuanto antes, mejor pronóstico</p>
+                </div>
+                <div class="box-3d p-5 text-center w-40 float-3d" style="background: linear-gradient(145deg, var(--emerald), #3da35d); animation-delay: 0.5s;">
+                    <span class="text-3xl">📍</span>
+                    <h4 class="font-bold text-white mt-2">Próxima</h4>
+                    <p class="text-xs text-white opacity-80 mt-1">Cerca del suceso, lugar seguro</p>
+                </div>
+                <div class="box-3d p-5 text-center w-40 float-3d" style="background: linear-gradient(145deg, var(--gold), #e6c200); animation-delay: 1s;">
+                    <span class="text-3xl">✨</span>
+                    <h4 class="font-bold text-gray-800 mt-2">Sencilla</h4>
+                    <p class="text-xs text-gray-700 mt-1">Lenguaje claro y directo</p>
+                </div>
+                <div class="box-3d p-5 text-center w-40 float-3d" style="background: linear-gradient(145deg, #16a34a, #15803d); animation-delay: 1.5s;">
+                    <span class="text-3xl">🌟</span>
+                    <h4 class="font-bold text-white mt-2">Positiva</h4>
+                    <p class="text-xs text-white opacity-80 mt-1">Expectativas de afrontamiento</p>
+                </div>
+            </div>
+
+            <!-- PAP Steps - Asymmetric -->
+            <div class="asymmetric-grid-reverse gap-8">
+                <div class="stacked-card box-3d p-6">
+                    <h3 class="font-bold magenta-text mb-4 text-lg">👋 Tomar Contacto</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 neumorphic-inset p-3"><span class="text-xl">👁️</span> Mirar a los ojos</li>
+                        <li class="flex items-center gap-3 neumorphic-inset p-3"><span class="text-xl">🧘</span> Conducirse con calma</li>
+                        <li class="flex items-center gap-3 neumorphic-inset p-3"><span class="text-xl">💚</span> Actitud de empatía y respeto</li>
+                        <li class="flex items-center gap-3 neumorphic-inset p-3"><span class="text-xl">🏷️</span> Identificarse y pedir nombre</li>
+                    </ul>
+                </div>
+                <div class="stacked-card box-3d p-6">
+                    <h3 class="font-bold emerald-text mb-4 text-lg">💪 Retomar el Control</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 neumorphic-inset p-3"><span class="text-xl">🌬️</span> Técnicas de desactivación</li>
+                        <li class="flex items-center gap-3 neumorphic-inset p-3"><span class="text-xl">💬</span> Ventilación emocional</li>
+                        <li class="flex items-center gap-3 neumorphic-inset p-3"><span class="text-xl">✓</span> Normalizar las reacciones</li>
+                        <li class="flex items-center gap-3 neumorphic-inset p-3"><span class="text-xl">ℹ️</span> Dar información adecuada</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Attention to Interveners -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere magenta-bg text-white">🚑</span>
+                Atención a los Intervinientes
+            </h2>
+
+            <div class="box-3d p-5 mb-8 relative overflow-hidden" style="background: linear-gradient(145deg, #fef2f2, #fee2e2); border-left: 6px solid #dc2626;">
+                <div class="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-red-200 opacity-30"></div>
+                <p class="text-lg font-bold text-red-700 relative z-10">
+                    ⚠️ Los profesionales de emergencias tienen un riesgo <span class="text-3xl">6x</span> mayor que la población de desarrollar TEPT
+                </p>
+                <p class="text-xs text-red-600 mt-2">(Parada, 2005)</p>
+            </div>
+
+            <!-- Risk Factors - Asymmetric Masonry -->
+            <h3 class="font-bold magenta-text mb-4 text-lg">Factores de Riesgo</h3>
+            <div class="asymmetric-masonry gap-4 mb-8">
+                <div class="box-3d p-5 span-2-rows tilt-left" style="background: linear-gradient(145deg, #fdf4ff, #f3e8ff);">
+                    <h4 class="font-bold magenta-text mb-3 flex items-center gap-2"><span class="text-xl">🔥</span> Relacionados con el Incidente</h4>
+                    <ul class="text-sm space-y-2">
+                        <li>• Muerte de compañeros</li>
+                        <li>• Múltiples víctimas</li>
+                        <li>• Niños afectados</li>
+                        <li>• Medios de comunicación</li>
+                        <li>• Resultados negativos</li>
+                    </ul>
+                </div>
+                <div class="box-3d p-5 tilt-right" style="background: linear-gradient(145deg, #ecfdf5, #d1fae5);">
+                    <h4 class="font-bold emerald-text mb-3 flex items-center gap-2"><span class="text-xl">👤</span> Factores Personales</h4>
+                    <ul class="text-xs space-y-1">
+                        <li>• Perfeccionismo</li>
+                        <li>• Altas expectativas</li>
+                        <li>• Baja autoestima</li>
+                    </ul>
+                </div>
+                <div class="box-3d p-5" style="background: linear-gradient(145deg, #fefce8, #fef9c3);">
+                    <h4 class="font-bold text-yellow-700 mb-3 flex items-center gap-2"><span class="text-xl">🏢</span> Contexto de Trabajo</h4>
+                    <ul class="text-xs space-y-1">
+                        <li>• Falta de información</li>
+                        <li>• Presiones laborales</li>
+                        <li>• Condiciones peligrosas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Psychological Alterations -->
+            <h3 class="font-bold magenta-text mb-4">Alteraciones Psicológicas Frecuentes</h3>
+            <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-3 rounded-xl text-white text-sm font-medium shadow-lg" style="background: linear-gradient(145deg, var(--magenta-dark), #6a006a);">Trastornos del ánimo</span>
+                <span class="px-4 py-3 rounded-xl text-white text-sm font-medium shadow-lg" style="background: linear-gradient(145deg, var(--emerald), #3da35d);">Trastornos de ansiedad</span>
+                <span class="px-4 py-3 rounded-xl text-gray-800 text-sm font-medium shadow-lg" style="background: linear-gradient(145deg, var(--gold), #e6c200);">TEPT</span>
+                <span class="px-4 py-3 rounded-xl text-white text-sm font-medium shadow-lg" style="background: linear-gradient(145deg, var(--magenta-dark), #6a006a);">Burnout</span>
+                <span class="px-4 py-3 rounded-xl text-white text-sm font-medium shadow-lg" style="background: linear-gradient(145deg, var(--emerald), #3da35d);">Fatiga por compasión</span>
+            </div>
+        </section>
+
+        <!-- Prevention Strategies - 3D Split -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere emerald-bg text-white">🛡️</span>
+                Estrategias de Prevención del Estrés
+            </h2>
+
+            <div class="asymmetric-grid gap-8">
+                <!-- From Institution -->
+                <div class="stacked-card box-3d p-6 tilt-left">
+                    <h3 class="font-bold magenta-text mb-5 text-center text-lg">🏛️ Desde la Institución</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 neumorphic-inset p-3">
+                            <span class="w-8 h-8 rounded-full magenta-bg text-white flex items-center justify-center text-sm font-bold shadow-lg">1</span>
+                            <p class="text-sm">Formación actualizada y continuada</p>
+                        </div>
+                        <div class="flex items-start gap-3 neumorphic-inset p-3">
+                            <span class="w-8 h-8 rounded-full magenta-bg text-white flex items-center justify-center text-sm font-bold shadow-lg">2</span>
+                            <p class="text-sm">Asignación según capacidades</p>
+                        </div>
+                        <div class="flex items-start gap-3 neumorphic-inset p-3">
+                            <span class="w-8 h-8 rounded-full magenta-bg text-white flex items-center justify-center text-sm font-bold shadow-lg">3</span>
+                            <p class="text-sm">Buen clima de trabajo</p>
+                        </div>
+                        <div class="flex items-start gap-3 neumorphic-inset p-3">
+                            <span class="w-8 h-8 rounded-full magenta-bg text-white flex items-center justify-center text-sm font-bold shadow-lg">4</span>
+                            <p class="text-sm">Defusing y Debriefing post-intervención</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- From Intervener -->
+                <div class="stacked-card box-3d p-6 tilt-right">
+                    <h3 class="font-bold emerald-text mb-5 text-center text-lg">👤 Desde el Interviniente</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 neumorphic-inset p-3">
+                            <span class="w-8 h-8 rounded-full emerald-bg text-white flex items-center justify-center text-sm font-bold shadow-lg">1</span>
+                            <p class="text-sm">Vida sana: alimentación, sueño, deporte</p>
+                        </div>
+                        <div class="flex items-start gap-3 neumorphic-inset p-3">
+                            <span class="w-8 h-8 rounded-full emerald-bg text-white flex items-center justify-center text-sm font-bold shadow-lg">2</span>
+                            <p class="text-sm">Mantener red social de apoyo</p>
+                        </div>
+                        <div class="flex items-start gap-3 neumorphic-inset p-3">
+                            <span class="w-8 h-8 rounded-full emerald-bg text-white flex items-center justify-center text-sm font-bold shadow-lg">3</span>
+                            <p class="text-sm">Manejar empatía y ecpatía</p>
+                        </div>
+                        <div class="flex items-start gap-3 neumorphic-inset p-3">
+                            <span class="w-8 h-8 rounded-full emerald-bg text-white flex items-center justify-center text-sm font-bold shadow-lg">4</span>
+                            <p class="text-sm">Técnicas: respiración, mindfulness</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- When to seek help -->
+            <div class="mt-8 box-3d p-5 relative" style="background: linear-gradient(145deg, #fef2f2, #fee2e2); border: 3px solid #dc2626;">
+                <div class="floating-badge" style="background: linear-gradient(135deg, #dc2626, #991b1b);">IMPORTANTE</div>
+                <h4 class="font-bold text-red-700 mb-3 text-lg">🆘 Buscar Ayuda Profesional Si:</h4>
+                <ul class="text-sm text-gray-700 space-y-2">
+                    <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span> El malestar se prolonga más de 5 semanas</li>
+                    <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span> La sintomatología aumenta en vez de disminuir</li>
+                    <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span> Provoca disrupciones en la vida cotidiana</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Summary Visual - 3D Stats -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere gold-bg text-gray-800">📊</span>
+                Resumen Visual
+            </h2>
+
+            <!-- Key Statistics - 3D Floating -->
+            <div class="flex flex-wrap justify-center gap-6 mb-10">
+                <div class="box-3d p-6 text-center w-40 float-3d" style="background: linear-gradient(145deg, #fdf4ff, #e9d5ff);">
+                    <span class="text-5xl font-bold magenta-text">6x</span>
+                    <p class="text-xs mt-3">Mayor riesgo de TEPT en intervinientes</p>
+                </div>
+                <div class="box-3d p-6 text-center w-40 float-3d" style="background: linear-gradient(145deg, #ecfdf5, #a7f3d0); animation-delay: 0.3s;">
+                    <span class="text-5xl font-bold emerald-text">1-2</span>
+                    <p class="text-xs mt-3">Días duración típica de intervención</p>
+                </div>
+                <div class="box-3d p-6 text-center w-40 float-3d" style="background: linear-gradient(145deg, #fefce8, #fde047); animation-delay: 0.6s;">
+                    <span class="text-5xl font-bold text-yellow-700">1996</span>
+                    <p class="text-xs mt-3">Año clave: Biescas</p>
+                </div>
+                <div class="box-3d p-6 text-center w-40 float-3d" style="background: linear-gradient(135deg, #fdf4ff, #ecfdf5); animation-delay: 0.9s;">
+                    <span class="text-5xl font-bold gradient-text">6</span>
+                    <p class="text-xs mt-3">Niveles de afectados (Taylor)</p>
+                </div>
+            </div>
+
+            <!-- Key Concepts -->
+            <h3 class="font-bold emerald-text mb-4">Conceptos Clave</h3>
+            <div class="flex flex-wrap gap-3">
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg tilt-left" style="background: linear-gradient(145deg, #f3e8ff, #e9d5ff);">Prevención Secundaria</span>
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg tilt-right" style="background: linear-gradient(145deg, #d1fae5, #a7f3d0);">Estado de Crisis</span>
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg" style="background: linear-gradient(145deg, #fef9c3, #fde047);">PAP</span>
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg tilt-left" style="background: linear-gradient(145deg, #f3e8ff, #e9d5ff);">Respuesta Inmediata</span>
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg tilt-right" style="background: linear-gradient(145deg, #d1fae5, #a7f3d0);">Ventilación Emocional</span>
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg" style="background: linear-gradient(145deg, #fef9c3, #fde047);">Defusing</span>
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg tilt-left" style="background: linear-gradient(145deg, #f3e8ff, #e9d5ff);">Debriefing</span>
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg tilt-right" style="background: linear-gradient(145deg, #d1fae5, #a7f3d0);">Ecpatía</span>
+                <span class="px-5 py-3 rounded-2xl font-medium shadow-lg" style="background: linear-gradient(145deg, #fef9c3, #fde047);">Burnout</span>
+            </div>
+        </section>
+
+        <!-- Bibliography - 3D Cards -->
+        <section class="card card-3d p-8">
+            <h2 class="text-2xl font-bold magenta-text mb-6 flex items-center gap-3">
+                <span class="icon-sphere emerald-bg text-white">📚</span>
+                Bibliografía Destacada
+            </h2>
+            <div class="grid md:grid-cols-2 gap-5">
+                <div class="box-3d p-5 tilt-left">
+                    <p class="font-bold magenta-text">DSM-V (2010)</p>
+                    <p class="text-sm text-gray-600 mt-1">Manual Diagnóstico y Estadístico de los Trastornos Mentales</p>
+                </div>
+                <div class="box-3d p-5 tilt-right">
+                    <p class="font-bold emerald-text">Fernández Millán, J.M. (2005)</p>
+                    <p class="text-sm text-gray-600 mt-1">Apoyo psicológico en situaciones de emergencia</p>
+                </div>
+                <div class="box-3d p-5 tilt-left">
+                    <p class="font-bold text-yellow-700">Parada, E. (2005)</p>
+                    <p class="text-sm text-gray-600 mt-1">Psicología y emergencia, habilidades psicológicas en las profesiones de socorro</p>
+                </div>
+                <div class="box-3d p-5 tilt-right">
+                    <p class="font-bold magenta-text">Taylor, A.J.W. & Frazer, A.G. (1981)</p>
+                    <p class="text-sm text-gray-600 mt-1">Psychological sequelae of operation overdue</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer - 3D -->
+        <footer class="card card-3d p-8 text-center relative overflow-hidden">
+            <div class="decorative-sphere magenta-bg w-24 h-24 -bottom-8 -left-8 opacity-20"></div>
+            <div class="decorative-sphere emerald-bg w-20 h-20 -top-8 -right-8 opacity-20"></div>
+            
+            <p class="text-sm text-gray-600 relative z-10">
+                Basado en: <strong class="magenta-text">La Psicología de las Emergencias: Una Nueva Profesión</strong>
+            </p>
+            <p class="text-xs text-gray-500 mt-2">
+                María José Ochoa Cepero | UNED Calatayud | 2015
+            </p>
+            <div class="flex justify-center gap-6 mt-6">
+                <span class="w-6 h-6 rounded-full shadow-lg" style="background: linear-gradient(145deg, var(--magenta-dark), #6a006a);"></span>
+                <span class="w-6 h-6 rounded-full shadow-lg" style="background: linear-gradient(145deg, var(--emerald), #3da35d);"></span>
+                <span class="w-6 h-6 rounded-full shadow-lg" style="background: linear-gradient(145deg, var(--gold), #e6c200);"></span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('content');
+            const button = document.querySelector('button');
+            
+            // Change button text
+            button.innerHTML = '<svg class="animate-spin h-5 w-5 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Generando PDF...';
+            button.disabled = true;
+            
+            const opt = {
+                margin: 10,
+                filename: 'Psicologia_de_Emergencias_Resumen_3D.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { 
+                    scale: 2,
+                    useCORS: true,
+                    letterRendering: true
+                },
+                jsPDF: { 
+                    unit: 'mm', 
+                    format: 'a4', 
+                    orientation: 'portrait' 
+                },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore button
+                button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar PDF';
+                button.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
